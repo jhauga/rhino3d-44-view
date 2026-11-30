@@ -23,6 +23,14 @@ namespace FourFourView.Commands
 
     protected override Result RunCommand(RhinoDoc doc, RunMode mode)
     {
+      // When Rhino PowerToys hosts 44 View and it is switched off there, stop at once
+      // rather than after the next Rhino start.
+      if (!PowerToysGate.IsEnabled(FourFourViewPlugin.Instance.Id))
+      {
+        RhinoApp.WriteLine("44View: turned off in PowerToys. Turn it on in the PowerToys command.");
+        return Result.Cancel;
+      }
+
       var settings = FourFourViewPlugin.Instance.Settings;
       var options = FitOptions.Load(settings);
 
