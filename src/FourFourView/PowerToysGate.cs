@@ -4,15 +4,15 @@ using Rhino.PlugIns;
 namespace FourFourView
 {
   /// <summary>
-  /// Asks Rhino PowerToys, when it is installed, whether 44 View is switched on as one of
-  /// its modules. 44 View has no reference to PowerToys and works the same without it: when
-  /// PowerToys is not running, or anything goes wrong, the answer is yes.
+  /// Asks Rhino Power Toys, when it is installed, whether 44 View is switched on as one of
+  /// its modules. 44 View has no reference to Power Toys and works the same without it: when
+  /// Power Toys is not running, or anything goes wrong, the answer is yes.
   /// </summary>
   static class PowerToysGate
   {
     static readonly Guid PowerToysId = new Guid("8c34a4b4-9264-4637-9e3a-0a29aa8c2970");
 
-    /// <summary>True unless PowerToys is running and reports this plugin as turned off.</summary>
+    /// <summary>True unless Power Toys is running and reports this plugin as turned off.</summary>
     public static bool IsEnabled(Guid ownId)
     {
       try
