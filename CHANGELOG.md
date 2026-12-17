@@ -5,13 +5,22 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0-alpha.0.0.1] - 2026-12-17
 
 ### Added
 
 - When Rhino Power Toys is installed, 44 View appears on its dashboard as a
   module that can be switched off there. `44View` then says so and stops at
   once. Without Power Toys nothing changes.
+
+### Fixed
+
+- Each view keeps its grid when `44View` restores the four viewports: the grid
+  line count, the minor grid line spacing, how often a major line falls, the
+  snap spacing, and whether the grid lines, grid axes and world axes icon
+  show. Before, every view went back to Rhino's default grid and a hidden grid
+  came back on. A view that was closed comes back with the grid of the first
+  view that was open.
 
 ## [1.0.0-alpha.0.0.0] - 2026-10-11
 
@@ -39,4 +48,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Build workflow that builds and unit-tests every push and packages version
   tags with yak, and a workflow that publishes the documentation site.
 
+[1.0.0-alpha.0.0.1]: https://github.com/jhauga/rhino3d-44-view/releases/tag/v1.0.0-alpha.0.0.1
 [1.0.0-alpha.0.0.0]: https://github.com/jhauga/rhino3d-44-view/releases/tag/v1.0.0-alpha.0.0.0

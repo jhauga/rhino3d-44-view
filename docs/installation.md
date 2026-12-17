@@ -52,11 +52,11 @@ cp README.md dist/misc/README.md
 cp LICENSE dist/misc/LICENSE.txt
 cd dist
 "/c/Program Files/Rhino 8/System/Yak.exe" build
-"/c/Program Files/Rhino 8/System/Yak.exe" install --source "$(pwd -W)" 44-view 1.0.0-alpha.0.0.0
+"/c/Program Files/Rhino 8/System/Yak.exe" install --source "$(pwd -W)" 44-view 1.0.0-alpha.0.0.1
 ```
 
 The commands are for Git Bash. `yak build` writes
-`44-view-1.0.0-alpha.0.0.0-rh8_0-any.yak`, and `yak install` places the
+`44-view-1.0.0-alpha.0.0.1-rh8_0-any.yak`, and `yak install` places the
 package in `C:\Users\<user>\AppData\Roaming\McNeel\Rhinoceros\packages\8.0\44-view\`.
 Restart Rhino afterwards; Rhino looks for new packages only at startup.
 

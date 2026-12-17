@@ -186,6 +186,36 @@ def display_mode_name(context, name):
     return str(h.view(context.doc, name).MainViewport.DisplayMode.EnglishName)
 
 
+def grid_state(context, name):
+    """A view's grid, as the Grid page of Document Properties sets it."""
+    viewport = h.view(context.doc, name).MainViewport
+    cplane = viewport.GetConstructionPlane()
+    return {
+        "spacing": round(cplane.GridSpacing, 9),
+        "snap": round(cplane.SnapSpacing, 9),
+        "lines": int(cplane.GridLineCount),
+        "major": int(cplane.ThickLineFrequency),
+        "depth": bool(cplane.DepthBuffered),
+        "grid": bool(viewport.ConstructionGridVisible),
+        "axes": bool(viewport.ConstructionAxesVisible),
+        "world axes": bool(viewport.WorldAxesVisible),
+    }
+
+
+def set_grid(context, name, grid):
+    viewport = h.view(context.doc, name).MainViewport
+    cplane = viewport.GetConstructionPlane()
+    cplane.GridSpacing = grid["spacing"]
+    cplane.SnapSpacing = grid["snap"]
+    cplane.GridLineCount = grid["lines"]
+    cplane.ThickLineFrequency = grid["major"]
+    cplane.DepthBuffered = grid["depth"]
+    viewport.SetConstructionPlane(cplane)
+    viewport.ConstructionGridVisible = grid["grid"]
+    viewport.ConstructionAxesVisible = grid["axes"]
+    viewport.WorldAxesVisible = grid["world axes"]
+
+
 def shade_perspective(context):
     """The pictures show the Perspective view in Shaded."""
     mode = display_modes().get("Shaded")
@@ -457,4 +487,61 @@ def keeps_display_modes(context):
             rhino_view = h.view(doc, name)
             if rhino_view is not None and mode is not None:
                 rhino_view.MainViewport.DisplayMode = mode
+        context.pump()
+
+
+def check_grids(context, wanted, when):
+    for name, grid in sorted(wanted.items()):
+        h.equal(grid_state(context, name), grid, "%s grid %s" % (name, when))
+
+
+@SUITE.case("each view keeps its grid, also when the layout is rebuilt")
+def keeps_grids(context):
+    doc = context.doc
+    before = dict((name, grid_state(context, name)) for name in h.VIEW_NAMES)
+
+    # One grid for every view, as "All viewports" on the Grid page sets it, then a
+    # different one for Perspective and a hidden part in each parallel view.
+    shared = {"spacing": 0.25, "snap": 0.5, "lines": 40, "major": 4, "depth": False,
+              "grid": True, "axes": True, "world axes": True}
+    wanted = dict((name, dict(shared)) for name in h.VIEW_NAMES)
+    wanted["Perspective"].update({"spacing": 2.0, "lines": 30, "major": 3, "depth": True})
+    wanted["Top"]["world axes"] = False
+    wanted["Front"]["grid"] = False
+    wanted["Right"]["axes"] = False
+    try:
+        for name, grid in wanted.items():
+            set_grid(context, name, grid)
+        context.pump()
+        check_grids(context, wanted, "before 44View")
+
+        outcome = context.run("_44View")
+        h.equal(outcome["result"], "Success", "44View command result")
+        check_grids(context, wanted, "after 44View")
+
+        h.view(doc, "Perspective").Maximized = True
+        context.pump()
+        outcome = context.run("_44View")
+        h.equal(outcome["result"], "Success", "44View command result from a maximized view")
+        check_grids(context, wanted, "after 44View from a maximized view")
+
+        fit_with(context, "Visible", 10.0, False, False)
+        check_grids(context, wanted, "after a fit with Layout off")
+
+        # A view that was closed has no grid of its own; it gets the grid of the
+        # first view that was open, Top.
+        h.ok(h.view(doc, "Right").Close(), "the Right view should close")
+        context.pump()
+        outcome = context.run("_44View")
+        h.equal(outcome["result"], "Success", "44View command result with the Right view closed")
+        reopened = dict(wanted)
+        reopened["Right"] = wanted["Top"]
+        check_grids(context, reopened, "after 44View with the Right view closed")
+    finally:
+        if [name for name in h.VIEW_NAMES if h.view(doc, name) is None]:
+            doc.Views.FourViewLayout(False)
+            context.pump()
+        for name, grid in before.items():
+            if h.view(doc, name) is not None:
+                set_grid(context, name, grid)
         context.pump()

@@ -30,7 +30,7 @@ using System.Runtime.InteropServices;
 // yak spec reads AssemblyInformationalVersion first, then AssemblyVersion.
 [assembly: AssemblyVersion("1.0.0.0")]
 [assembly: AssemblyFileVersion("1.0.0.0")]
-[assembly: AssemblyInformationalVersion("1.0.0-alpha.0.0.0")]
+[assembly: AssemblyInformationalVersion("1.0.0-alpha.0.0.1")]
 
 // Marks 44 View as a Rhino Power Toys module (contract 1). Read from the metadata only;
 // 44 View needs nothing from Power Toys and works the same without it.

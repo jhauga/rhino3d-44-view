@@ -88,6 +88,17 @@ display mode of each view first and sets it again right after the layout, so a
 Shaded Top or a Rendered Perspective stays that way. A view that was closed has
 no mode to keep and comes back in Wireframe.
 
+## Grids
+
+Restoring the layout also gives every view Rhino's default grid and shows a
+hidden grid again. `44View` records each view's grid along with its display
+mode and sets it again after the layout. That covers everything on the Grid page
+of Document Properties: the grid line count, the minor grid line spacing, how
+often a major line falls, the snap spacing, and whether the grid lines, the
+grid axes and the world axes icon show. A view that was closed gets the grid
+of the first view that was open, in the order Top, Front, Right, Perspective,
+so a grid set for all viewports stays the same in all four.
+
 ## Flat parts, curves and points
 
 A side of zero length needs no room, so the other side decides. A curve drawn

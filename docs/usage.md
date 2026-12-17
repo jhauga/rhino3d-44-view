@@ -10,7 +10,9 @@ Type `44View`. In one step it:
    the upper right, Front at the lower left and Right at the lower right. A
    closed or maximized view comes back as well. Each view keeps the display
    mode it had, such as Wireframe, Shaded or Rendered; a view that was closed
-   comes back in Wireframe.
+   comes back in Wireframe. Each view also keeps its grid, as set on the Grid
+   page of Document Properties; a view that was closed gets the grid of the
+   first view that was open.
 3. Fits Top, Front and Right at one shared scale, each centered on the model,
    with the margin Rhino's Zoom Extents leaves.
 4. Fits the Perspective view in its default direction so the whole model is in
@@ -112,7 +114,7 @@ if views.FitWith("Selected", 5.0, True, True):
 | `Fit()` | Fits with the saved options. Returns true when the views were fitted. |
 | `FitWith(source, padding, saveViews, layout)` | Fits with the given options without saving them. `source` is `"Auto"`, `"Visible"` or `"Selected"`; `padding` is a percent from 0 to 100. |
 | `LastReport` | JSON describing the most recent run, from the command or a script. |
-| `Version` | The plugin version, such as `1.0.0-alpha.0.0.0`. |
+| `Version` | The plugin version, such as `1.0.0-alpha.0.0.1`. |
 
 The fields of `LastReport`:
 

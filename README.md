@@ -8,7 +8,7 @@ Perspective layout, frames the model in the three parallel views at one shared
 scale so their grid lines run straight across the viewport borders, fits the
 Perspective view, and saves the four cameras as named views.
 
-Current version: `1.0.0-alpha.0.0.0` (see [CHANGELOG.md](CHANGELOG.md)).
+Current version: `1.0.0-alpha.0.0.1` (see [CHANGELOG.md](CHANGELOG.md)).
 
 ![44 View banner](docs/assets/banner.png)
 
@@ -57,10 +57,10 @@ Pick one:
    cp LICENSE dist/misc/LICENSE.txt
    cd dist
    "/c/Program Files/Rhino 8/System/Yak.exe" build
-   "/c/Program Files/Rhino 8/System/Yak.exe" install --source "$(pwd -W)" 44-view 1.0.0-alpha.0.0.0
+   "/c/Program Files/Rhino 8/System/Yak.exe" install --source "$(pwd -W)" 44-view 1.0.0-alpha.0.0.1
    ```
 
-   `yak build` writes `44-view-1.0.0-alpha.0.0.0-rh8_0-any.yak`. Restart Rhino
+   `yak build` writes `44-view-1.0.0-alpha.0.0.1-rh8_0-any.yak`. Restart Rhino
    after installing; Rhino looks for new packages only at startup. To remove
    the package, run `Yak.exe uninstall 44-view`.
 
@@ -71,7 +71,8 @@ Type `44View`. The command:
 1. Measures the selected objects, or every visible object when nothing is
    selected.
 2. Restores the four default viewports: Top, Perspective, Front and Right.
-   Each view keeps its display mode, such as Wireframe, Shaded or Rendered.
+   Each view keeps its display mode, such as Wireframe, Shaded or Rendered,
+   and its grid.
 3. Fits Top, Front and Right at one shared scale, centered on the model, with
    the margin Rhino's Zoom Extents leaves.
 4. Fits the Perspective view in its default direction.

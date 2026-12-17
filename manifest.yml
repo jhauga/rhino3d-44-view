@@ -2,7 +2,7 @@
 # this file and docs/assets/icon.png into dist/ before running yak build, so the
 # icon path resolves against the root of the package.
 name: 44-view
-version: 1.0.0-alpha.0.0.0
+version: 1.0.0-alpha.0.0.1
 authors:
   - John Haugabook
 description: >

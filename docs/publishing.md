@@ -48,14 +48,14 @@ pushed again the next day.
 ```bash
 YAK="/c/Program Files/Rhino 8/System/Yak.exe"
 "$YAK" login
-"$YAK" push --source https://test.yak.rhino3d.com 44-view-1.0.0-alpha.0.0.0-rh8_0-any.yak
+"$YAK" push --source https://test.yak.rhino3d.com 44-view-1.0.0-alpha.0.0.1-rh8_0-any.yak
 "$YAK" search --source https://test.yak.rhino3d.com --all --prerelease 44-view
 ```
 
 ## Publish
 
 ```bash
-"$YAK" push 44-view-1.0.0-alpha.0.0.0-rh8_0-any.yak
+"$YAK" push 44-view-1.0.0-alpha.0.0.1-rh8_0-any.yak
 "$YAK" search --all --prerelease 44-view
 ```
 
@@ -65,7 +65,7 @@ versions install only when someone asks for them by version.
 
 ## GitHub release
 
-Pushing a tag that starts with `v`, such as `v1.0.0-alpha.0.0.0`, runs the
+Pushing a tag that starts with `v`, such as `v1.0.0-alpha.0.0.1`, runs the
 Build workflow's package job: it builds the plugin, runs `yak build`, and
 attaches the package to the tag's GitHub release. A release already posted for
 the tag, for example with the changelog section as its notes, keeps its notes

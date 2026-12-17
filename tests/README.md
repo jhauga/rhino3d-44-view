@@ -87,8 +87,10 @@ Then one case each covers an empty model, a fit that does not save named
 views, a repeated fit, options set from a `-44View` macro, a selection with
 and without the Auto source, an empty selection, zero padding, hidden and
 locked objects and block instances, a flat curve, a single point, a fit that
-keeps the current viewport arrangement, and a different display mode in each
-view, kept through the layout even when a view was maximized or closed.
+keeps the current viewport arrangement, a different display mode in each
+view, kept through the layout even when a view was maximized or closed, and a
+different grid in each view, kept the same way, with a closed view given the
+grid of the first view that was open.
 
 ## Pictures
 
